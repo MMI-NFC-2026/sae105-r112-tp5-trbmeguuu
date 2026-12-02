@@ -38,26 +38,36 @@ img[data-full-img] {
 }
 
 #lightbox {
+  max-width: 90vw;
+  max-height: 90vh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
 }
 #lightbox[open] {
-  animation: ________ 600ms;
+  animation: lightbox-open 600ms;
 }
-@keyframes ________ {
+@keyframes lightbox-open {
   from {
     transform: scale(0.1);
   }
 }
 
 dialog#lightbox::backdrop {
-  animation: _______ 3s;
+  background: rgb(0 0 0 / 80%);
+  animation: backdrop-fade-in 3s;
 }
-@keyframes ________ {
+@keyframes backdrop-fade-in {
   from {
     opacity: 0;
   }
 }
 
 #lightbox img {
+  display: block;
+  max-width: 90vw;
+  max-height: 90vh;
 }
 ```
 
@@ -72,15 +82,15 @@ Faire qu'un clic sur une miniature ouvre l'image correspondante (attribut `data-
 ```js
 // *** LIGHTBOX ***
 
-const __________ = document.querySelector("#lightbox");
+const lightBox = document.querySelector("#lightbox");
 
-const __________ = document.querySelector("#lightbox img");
+const lightBoxImg = document.querySelector("#lightbox img");
 
-__________?.addEventListener("click", () => ________.close());
+lightBoxImg?.addEventListener("click", () => lightBox.close());
 
 document.body.addEventListener("click", (evt) => {
   if (!evt.target.matches("[data-full-img]")) return;
-  ___________.src = evt.target.dataset.fullImg;
-  ___________.showModal();
+  lightBoxImg.src = evt.target.dataset.fullImg;
+  lightBox.showModal();
 });
 ```
